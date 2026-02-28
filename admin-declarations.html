@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toutes les Déclarations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Administrateur</h2>
+                <p class="user-info">Admin Principal<br>Système</p>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                            </svg>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-declarations.html" class="nav-link active">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                            <span>Toutes les déclarations</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-users.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                            <span>Gestion utilisateurs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                            </svg>
+                            <span>Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Toutes les Déclarations</h1>
+                <p class="breadcrumb">Administration / Déclarations</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Filtres et recherche</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Rechercher par matricule</label>
+                        <input type="text" placeholder="Ex: 12345" id="searchMatricule">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Filtrer par direction</label>
+                        <select style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 15px;">
+                            <option value="">Toutes les directions</option>
+                            <option value="technique">Direction Technique</option>
+                            <option value="commerciale">Direction Commerciale</option>
+                            <option value="financiere">Direction Financière</option>
+                            <option value="rh">Direction RH</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>Type de déclaration</label>
+                        <select style="width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 15px;">
+                            <option value="">Tous les types</option>
+                            <option value="non-conflit">Non-Conflit</option>
+                            <option value="interets">Intérêts</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Liste des déclarations (247)</h2>
+                    <button class="btn btn-success" id="downloadBtn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 8px;">
+                            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                        </svg>
+                        Télécharger sélection
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">
+                                    <input type="checkbox" class="checkbox" id="selectAll">
+                                </th>
+                                <th>Noms du travailleur</th>
+                                <th>Matricule</th>
+                                <th>Direction</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>Marie Kamga</td>
+                                <td>45678</td>
+                                <td>Direction Commerciale</td>
+                                <td><span class="badge badge-warning">Intérêts</span></td>
+                                <td>24/02/2026</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;" onclick="viewDetails('45678')">Détails</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>Paul Nkomo</td>
+                                <td>23456</td>
+                                <td>Direction Technique</td>
+                                <td><span class="badge badge-success">Non-Conflit</span></td>
+                                <td>23/02/2026</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;" onclick="viewDetails('23456')">Détails</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>Sophie Mballa</td>
+                                <td>34567</td>
+                                <td>Direction Financière</td>
+                                <td><span class="badge badge-success">Non-Conflit</span></td>
+                                <td>22/02/2026</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;" onclick="viewDetails('34567')">Détails</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>Jean Dupont</td>
+                                <td>12345</td>
+                                <td>Direction Technique</td>
+                                <td><span class="badge badge-warning">Intérêts</span></td>
+                                <td>15/01/2026</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;" onclick="viewDetails('12345')">Détails</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>Alice Fotso</td>
+                                <td>56789</td>
+                                <td>Direction RH</td>
+                                <td><span class="badge badge-success">Non-Conflit</span></td>
+                                <td>10/01/2026</td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;" onclick="viewDetails('56789')">Détails</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const declarationCheckboxes = document.querySelectorAll('.declaration-checkbox');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        function updateDownloadButton() {
+            const checkedCount = document.querySelectorAll('.declaration-checkbox:checked').length;
+            downloadBtn.disabled = checkedCount === 0;
+        }
+        
+        selectAllCheckbox.addEventListener('change', function() {
+            declarationCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            updateDownloadButton();
+        });
+        
+        declarationCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateDownloadButton);
+        });
+        
+        downloadBtn.addEventListener('click', function() {
+            const checkedCount = document.querySelectorAll('.declaration-checkbox:checked').length;
+            alert(`Téléchargement de ${checkedCount} déclaration(s) en format ZIP...`);
+        });
+        
+        function viewDetails(matricule) {
+            window.location.href = `declaration-detail.html?matricule=${matricule}`;
+        }
+    </script>
+</body>
+</html>

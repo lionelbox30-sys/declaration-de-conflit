@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Plateforme de Déclaration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <svg width="50" height="50" viewBox="0 0 50 50">
+                        <circle cx="25" cy="25" r="20" fill="white" opacity="0.3"/>
+                        <path d="M25 10 L35 20 L35 30 L25 40 L15 30 L15 20 Z" fill="white" opacity="0.9"/>
+                        <circle cx="25" cy="25" r="8" fill="white"/>
+                    </svg>
+                </div>
+                <h1>Plateforme de Déclaration</h1>
+                <p class="subtitle">Gestion des Conflits d'Intérêts</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Identifiant Active Directory</label>
+                    <input type="text" id="username" name="username" required placeholder="Votre login AD">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                </div>
+                
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    <svg width="20" height="20" viewBox="0 0 20 20">
+                        <circle cx="10" cy="10" r="9" fill="#e74c3c" opacity="0.2"/>
+                        <text x="10" y="14" text-anchor="middle" fill="#e74c3c" font-size="14" font-weight="bold">!</text>
+                    </svg>
+                    <span>Identifiants incorrects ou serveur AD indisponible</span>
+                </div>
+                
+                <button type="submit" class="btn-primary">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulation de connexion
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username && password) {
+                // Redirection vers le tableau de bord agent
+                window.location.href = 'agent-dashboard.html';
+            } else {
+                document.getElementById('errorMessage').style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+</html>

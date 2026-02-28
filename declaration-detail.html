@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail de la Déclaration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Administrateur</h2>
+                <p class="user-info">Admin Principal<br>Système</p>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                            </svg>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-declarations.html" class="nav-link active">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                            <span>Toutes les déclarations</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-users.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                            <span>Gestion utilisateurs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                            </svg>
+                            <span>Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Détail de la Déclaration</h1>
+                <p class="breadcrumb">Administration / Déclarations / Détail</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <a href="admin-declarations.html" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 8px;">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Retour à la liste
+                </a>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Informations du travailleur</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <p class="info-label">Noms</p>
+                        <p class="info-value">Jean Dupont</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Matricule</p>
+                        <p class="info-value">12345</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Poste/Fonction</p>
+                        <p class="info-value">Ingénieur Réseau</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Direction</p>
+                        <p class="info-value">Direction Technique</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Date de déclaration</p>
+                        <p class="info-value">15/01/2026</p>
+                    </div>
+                    <div class="info-item">
+                        <p class="info-label">Type</p>
+                        <p><span class="badge badge-warning">Déclaration d'Intérêts</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Détails de la déclaration</h2>
+                
+                <div class="form-section">
+                    <h3 style="color: #0f72b3; font-size: 16px; margin-bottom: 15px; font-weight: 600;">Activités hors entreprise</h3>
+                    <div class="detail-box">
+                        <p style="line-height: 1.6;">
+                            <strong>Activité professionnelle externe :</strong> Consultant indépendant pour des projets d'infrastructure électrique. 
+                            Employeur : Auto-entrepreneur. Durée : Depuis 2024, environ 5 heures par semaine.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 style="color: #0f72b3; font-size: 16px; margin-bottom: 15px; font-weight: 600;">Relations personnelles et familiales</h3>
+                    <div class="detail-box">
+                        <p style="line-height: 1.6;">
+                            <strong>Proches employés chez ENEO :</strong> Marie Dupont, Matricule 67890, Sœur, travaille au service comptabilité.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 style="color: #0f72b3; font-size: 16px; margin-bottom: 15px; font-weight: 600;">Relations fournisseurs et prestataires</h3>
+                    <div class="detail-box">
+                        <p style="line-height: 1.6;">
+                            <strong>Cadeaux reçus :</strong> Calendrier et stylo de la société TechElec lors d'une visite commerciale. 
+                            Valeur estimée : 5000 FCFA.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 style="color: #0f72b3; font-size: 16px; margin-bottom: 15px; font-weight: 600;">Investissements financiers</h3>
+                    <div class="detail-box empty">
+                        <p style="line-height: 1.6; color: #7f8c8d;">Aucune déclaration</p>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 style="color: #0f72b3; font-size: 16px; margin-bottom: 15px; font-weight: 600;">Autres situations</h3>
+                    <div class="detail-box blue">
+                        <p style="line-height: 1.6;">
+                            <strong>Activités bénévoles :</strong> Membre actif de l'association des ingénieurs électriciens du Cameroun.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Certification</h2>
+                <div class="certification-box">
+                    <p style="font-style: italic; margin-bottom: 15px; font-size: 15px;">
+                        "Je certifie sur l'honneur l'exactitude des informations fournies dans cette déclaration."
+                    </p>
+                    <p style="font-weight: 600; color: #0f72b3;">Fait à Douala, le 15/01/2026</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="downloadPDF()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                    </svg>
+                    Télécharger PDF
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            alert('Téléchargement du PDF : Dupont_Jean_12345_15-01-2026.pdf');
+        }
+    </script>
+</body>
+</html>

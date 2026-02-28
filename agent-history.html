@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Déclarations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Agent</h2>
+                <p class="user-info">Jean Dupont<br>Matricule: 12345</p>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="agent-dashboard.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                            </svg>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="declaration-form.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                            </svg>
+                            <span>Nouvelle déclaration</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="agent-history.html" class="nav-link active">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                            </svg>
+                            <span>Mes déclarations</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                            </svg>
+                            <span>Déconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Mes Déclarations</h1>
+                <p class="breadcrumb">Tableau de bord / Mes déclarations</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Historique des déclarations</h2>
+                    <button class="btn btn-success" id="downloadBtn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 8px;">
+                            <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+                        </svg>
+                        Télécharger
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">
+                                    <input type="checkbox" class="checkbox" id="selectAll">
+                                </th>
+                                <th>Date de déclaration</th>
+                                <th>Type</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>15/01/2026</td>
+                                <td>Déclaration d'Intérêts</td>
+                                <td><span class="badge badge-success">Soumise</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>10/07/2025</td>
+                                <td>Déclaration de Non-Conflit</td>
+                                <td><span class="badge badge-success">Soumise</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox declaration-checkbox">
+                                </td>
+                                <td>05/01/2025</td>
+                                <td>Déclaration d'Intérêts</td>
+                                <td><span class="badge badge-success">Soumise</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const declarationCheckboxes = document.querySelectorAll('.declaration-checkbox');
+        const downloadBtn = document.getElementById('downloadBtn');
+        
+        function updateDownloadButton() {
+            const checkedCount = document.querySelectorAll('.declaration-checkbox:checked').length;
+            downloadBtn.disabled = checkedCount === 0;
+        }
+        
+        selectAllCheckbox.addEventListener('change', function() {
+            declarationCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+            updateDownloadButton();
+        });
+        
+        declarationCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateDownloadButton);
+        });
+        
+        downloadBtn.addEventListener('click', function() {
+            const checkedCount = document.querySelectorAll('.declaration-checkbox:checked').length;
+            if (checkedCount === 1) {
+                alert('Téléchargement du PDF en cours...');
+            } else {
+                alert(`Téléchargement de ${checkedCount} déclarations en format ZIP...`);
+            }
+        });
+    </script>
+</body>
+</html>
